@@ -37,21 +37,20 @@
       display: flex;
       -webkit-box-orient: vertical;
       -webkit-flex-direction: column;
-      -webkit-flex-direction: flex;
       flex-direction: column;
-      -webkit-box-align: center;
-      -webkit-align-items: center;
-      align-items: center;
-      -webkit-box-pack: center;
-      -webkit-justify-content: center;
-      justify-content: center;
+      -webkit-box-align: stretch;
+      -webkit-align-items: stretch;
+      align-items: stretch;
+      -webkit-box-pack: start;
+      -webkit-justify-content: flex-start;
+      justify-content: flex-start;
     }
 
-    /* ===== 舞台层(固定设计尺寸,竖屏 scale 适配,横屏 rotate 90°) ===== */
+    /* ===== 舞台层(竖屏铺满视口,横屏 rotate 90°) ===== */
     #rotate-wrap {
       position: relative;
-      width: 758px;
-      height: 881px;
+      width: 100%;
+      height: 100%;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
       display: -webkit-box;
@@ -60,8 +59,8 @@
       -webkit-box-orient: vertical;
       -webkit-flex-direction: column;
       flex-direction: column;
-      -webkit-transform-origin: center center;
-      transform-origin: center center;
+      -webkit-transform-origin: 0 0;
+      transform-origin: 0 0;
     }
 
     /* 主容器(弹性伸缩填满剩余高度) */
@@ -103,7 +102,7 @@
     }
 
     .clock-digits {
-      width: 678px;
+      width: 100%;
       overflow: hidden;
       -webkit-box-flex: 1;
       -webkit-flex: 1;
@@ -1459,38 +1458,32 @@
     var isLand = document.body.className.indexOf('orient-landscape') >= 0;
     var vw = window.innerWidth || document.documentElement.clientWidth;
     var vh = window.innerHeight || document.documentElement.clientHeight;
-    var gap = 8; /* 安全边距 */
-
-    /* 固定设计尺寸(竖屏) */
-    var naturalW = 758;
-    var naturalH = 881;
 
     if (!isLand) {
-      /* ===== 竖屏:相对定位回文档流,等比缩放到视口内 ===== */
+      /* ===== 竖屏:铺满视口,不缩放(内容 flex 弹性自适应) ===== */
       rotateWrap.style.position = 'relative';
       rotateWrap.style.left = 'auto';
       rotateWrap.style.top = 'auto';
-      var scale = Math.min((vw - gap * 2) / naturalW, (vh - gap * 2) / naturalH, 1);
-      scale = Math.max(scale, 0.4);
-      rotateWrap.style.webkitTransformOrigin = 'center center';
-      rotateWrap.style.transformOrigin = 'center center';
-      rotateWrap.style.webkitTransform = 'scale(' + scale + ')';
-      rotateWrap.style.transform = 'scale(' + scale + ')';
-    } else {
-      /* ===== 横屏:脱离文档流 absolute 定位,整体旋转 90° + 缩放 ===== */
-      /* 旋转后视觉宽 = naturalH·s,视觉高 = naturalW·s */
-      var s = Math.min((vw - gap * 2) / naturalH, (vh - gap * 2) / naturalW, 1);
-      s = Math.max(s, 0.4);
-      var visW = naturalH * s;
-      var visH = naturalW * s;
-      /* origin(0,0) rotate(90deg):点(x,y)->(-y,x),视觉盒 x∈[left-visW,left] y∈[top,top+visH] */
-      rotateWrap.style.position = 'absolute';
-      rotateWrap.style.left = Math.round((vw + visW) / 2) + 'px';
-      rotateWrap.style.top = Math.round((vh - visH) / 2) + 'px';
+      rotateWrap.style.width = '100%';
+      rotateWrap.style.height = '100%';
       rotateWrap.style.webkitTransformOrigin = '0 0';
       rotateWrap.style.transformOrigin = '0 0';
-      rotateWrap.style.webkitTransform = 'rotate(90deg) scale(' + s + ')';
-      rotateWrap.style.transform = 'rotate(90deg) scale(' + s + ')';
+      rotateWrap.style.webkitTransform = 'none';
+      rotateWrap.style.transform = 'none';
+    } else {
+      /* ===== 横屏:整体旋转 90°,铺满视口 =====
+       * 布局宽=vh(旋转后成视觉高), 布局高=vw(旋转后成视觉宽)
+       * origin(0,0) rotate(90deg): (x,y)->(-y,x), 盒子跑到 x∈[-vw,0]
+       * 用 translateX(vw) rotate(90deg) 平移到 x∈[0,vw] */
+      rotateWrap.style.position = 'absolute';
+      rotateWrap.style.left = '0px';
+      rotateWrap.style.top = '0px';
+      rotateWrap.style.width = vh + 'px';
+      rotateWrap.style.height = vw + 'px';
+      rotateWrap.style.webkitTransformOrigin = '0 0';
+      rotateWrap.style.transformOrigin = '0 0';
+      rotateWrap.style.webkitTransform = 'translateX(' + vw + 'px) rotate(90deg)';
+      rotateWrap.style.transform = 'translateX(' + vw + 'px) rotate(90deg)';
     }
   }
 
