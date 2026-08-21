@@ -47,27 +47,24 @@
       justify-content: center;
     }
 
-    /* ===== 旋转层(横屏时旋转 90°) ===== */
+    /* ===== 舞台层(固定设计尺寸,竖屏 scale 适配,横屏 rotate 90°) ===== */
     #rotate-wrap {
       position: relative;
-      -webkit-transform-origin: center center;
-      transform-origin: center center;
-      -webkit-align-items: center;
-      -webkit-justify-content: center;
-    }
-
-    /* ===== 缩放层(一屏适配) ===== */
-    #fit-wrap {
-      -webkit-transform-origin: center center;
-      transform-origin: center center;
+      width: 758px;
+      height: 881px;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-transform-origin: center center;
+      transform-origin: center center;
     }
 
-    /* 横屏模式:整体旋转 90°,文字跟随旋转 */
-    /* 横屏：fit-wrap 铺满旋转层宽 */
-
-    /* ===== 主容器 ===== */
+    /* 主容器(弹性伸缩填满剩余高度) */
     #main {
       -webkit-box-flex: 1;
       -webkit-flex: 1;
@@ -89,9 +86,11 @@
       border: 1px solid #ddd;
       border-bottom: 3px solid #ddd;
       padding: 18px 28px 12px;
-      height: 300px;
-      -webkit-flex-shrink: 0;
-      flex-shrink: 0;
+      height: auto;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-height: 0;
       margin-bottom: 8px;
       overflow: hidden;
       position: relative;
@@ -281,29 +280,32 @@
     /* ===== 底部双卡片行 ===== */
     .bottom-row {
       height: auto;
-      min-height: 220px;
-      -webkit-flex-shrink: 0;
-      flex-shrink: 0;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-height: 0;
       margin-bottom: 8px;
-    }
-
-    .bottom-row:after {
-      content: "";
-      display: block;
-      clear: both;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: horizontal;
+      -webkit-flex-direction: row;
+      flex-direction: row;
     }
 
     /* 日期卡片 & 语录卡片(各半宽) */
     .date-card,
     .quote-card {
-      float: left;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
       background: #fff;
       border-radius: 60px;
       border: 1px solid #ddd;
       border-bottom: 3px solid #ddd;
       padding: 28px;
-      width: 365px;
-      height: 340px;
+      height: auto;
     }
 
     .date-card {
@@ -318,10 +320,10 @@
     }
 
     .date-weekday {
-      font-size: 34px;
+      font-size: 30px;
       font-weight: 900;
       color: #000;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
     }
@@ -352,19 +354,19 @@
     }
 
     .date-day {
-      font-size: 120px;
+      font-size: 96px;
       font-weight: bold;
       color: #000;
       line-height: 1;
     }
 
     .date-lunar {
-      font-size: 32px;
+      font-size: 26px;
       color: #000;
       font-weight: 900;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     /* 语录卡片 */
@@ -653,12 +655,8 @@
       margin-top: 30px;
     }
 
-    /* 底部导航栏 */
+    /* 底部导航栏(流内,flex 贴底,随 rotate-wrap 一起旋转) */
     #bottom-nav {
-      position: fixed;
-      left: 8px;
-      right: 8px;
-      bottom: 8px;
       display: table;
       width: 100%;
       table-layout: fixed;
@@ -668,14 +666,10 @@
       border-bottom: 4px solid #000;
       padding: 14px 8px 16px;
       box-sizing: border-box;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
       z-index: 100;
-    }
-    /* 横屏：导航保持 fixed 贴屏底（物理底部），不随内容旋转 */
-    body.orient-landscape #bottom-nav {
-      top: auto;
-    }
-    body.orient-landscape #fit-wrap {
-      width: 100%;
+      margin-top: 8px;
     }
     .nav-item {
       display: table-cell;
@@ -796,67 +790,67 @@
     /* ===== 矮屏/横屏适配(Kindle 横屏 1024x615 等) ===== */
     /* 横屏/矮屏(≤800px 高,Kindle 横屏 758 触发) */
     @media (max-height: 800px) {
-      #bottom-nav { padding: 8px 6px 10px; border-radius: 30px; }
-      .nav-ico { width: 42px; height: 42px; }
-      .nav-txt { font-size: 22px; margin-top: 2px; }
-      .clock-card { padding: 14px 20px 10px; height: 240px; }
-      .digit-number { font-size: 130px; }
-      .digit-line { left: 24px; right: 24px; height: 5px; }
-      .clock-style-btn { top: 10px; right: 14px; }
-      .weather-strip { margin-bottom: 6px; padding: 8px 20px 8px; }
-      .weather-main { font-size: 28px; }
-      .weather-sub { font-size: 20px; color: #000; font-weight: 700; }
-      .weather-sub-row { margin-top: 6px; }
-      .weather-refresh-btn, .weather-settings-btn { font-size: 18px; padding: 4px 12px; }
-      .orient-btn { font-size: 16px; padding: 2px 8px; }
-      .bottom-row { height: 190px; margin-bottom: 6px; }
-      .date-card, .quote-card { width: 365px; height: 190px; padding: 14px 18px; }
-      .date-weekday { font-size: 24px; margin-bottom: 6px; }
-      .date-day { font-size: 76px; }
-      .date-lunar { font-size: 20px; margin-top: 4px; color: #000; font-weight: 900; }
-      .quote-label { height: 34px; line-height: 34px; font-size: 18px; margin-bottom: 6px; }
-      .quote-body { font-size: 22px; }
-      .quote-author { font-size: 16px; margin-top: 4px; }
-      .weread-strip { height: 46px; }
-      .weread-strip a { font-size: 18px; font-weight: 700; }
+      body:not(.orient-landscape) #bottom-nav { padding: 8px 6px 10px; border-radius: 30px; }
+      body:not(.orient-landscape) .nav-ico { width: 42px; height: 42px; }
+      body:not(.orient-landscape) .nav-txt { font-size: 22px; margin-top: 2px; }
+      body:not(.orient-landscape) .clock-card { padding: 14px 20px 10px; height: 240px; }
+      body:not(.orient-landscape) .digit-number { font-size: 130px; }
+      body:not(.orient-landscape) .digit-line { left: 24px; right: 24px; height: 5px; }
+      body:not(.orient-landscape) .clock-style-btn { top: 10px; right: 14px; }
+      body:not(.orient-landscape) .weather-strip { margin-bottom: 6px; padding: 8px 20px 8px; }
+      body:not(.orient-landscape) .weather-main { font-size: 28px; }
+      body:not(.orient-landscape) .weather-sub { font-size: 20px; color: #000; font-weight: 700; }
+      body:not(.orient-landscape) .weather-sub-row { margin-top: 6px; }
+      body:not(.orient-landscape) .weather-refresh-btn, .weather-settings-btn { font-size: 18px; padding: 4px 12px; }
+      body:not(.orient-landscape) .orient-btn { font-size: 16px; padding: 2px 8px; }
+      body:not(.orient-landscape) .bottom-row { height: 190px; margin-bottom: 6px; }
+      body:not(.orient-landscape) .date-card, .quote-card { width: 365px; height: 190px; padding: 14px 18px; }
+      body:not(.orient-landscape) .date-weekday { font-size: 24px; margin-bottom: 6px; }
+      body:not(.orient-landscape) .date-day { font-size: 76px; }
+      body:not(.orient-landscape) .date-lunar { font-size: 20px; margin-top: 4px; color: #000; font-weight: 900; }
+      body:not(.orient-landscape) .quote-label { height: 34px; line-height: 34px; font-size: 18px; margin-bottom: 6px; }
+      body:not(.orient-landscape) .quote-body { font-size: 22px; }
+      body:not(.orient-landscape) .quote-author { font-size: 16px; margin-top: 4px; }
+      body:not(.orient-landscape) .weread-strip { height: 46px; }
+      body:not(.orient-landscape) .weread-strip a { font-size: 18px; font-weight: 700; }
     }
 
     /* 超矮屏(<650px 高,极窄设备) */
     @media (max-height: 650px) {
-      #bottom-nav { padding: 6px 4px 8px; border-radius: 24px; }
-      .nav-ico { width: 32px; height: 32px; }
-      .nav-txt { font-size: 16px; margin-top: 1px; }
-      .clock-card { height: 200px; padding: 12px 20px 10px; }
-      .digit-number { font-size: 100px; }
-      .bottom-row { height: 150px; }
-      .date-card, .quote-card { height: 150px; padding: 10px 14px; }
-      .date-day { font-size: 56px; }
-      .date-weekday { font-size: 20px; }
-      .date-lunar { font-size: 16px; }
-      .quote-label { height: 26px; line-height: 26px; font-size: 14px; margin-bottom: 4px; }
-      .quote-body { font-size: 18px; }
-      .quote-author { font-size: 13px; margin-top: 2px; }
-      .weather-strip { padding: 6px 16px 6px; margin-bottom: 4px; }
-      .weather-main { font-size: 22px; }
-      .weather-sub { font-size: 16px; }
-      .weather-sub-row { margin-top: 4px; }
-      .weather-refresh-btn, .weather-settings-btn { font-size: 15px; padding: 3px 10px; }
-      .orient-btn { font-size: 14px; padding: 1px 6px; }
-      .weread-strip { height: 42px; }
+      body:not(.orient-landscape) #bottom-nav { padding: 6px 4px 8px; border-radius: 24px; }
+      body:not(.orient-landscape) .nav-ico { width: 32px; height: 32px; }
+      body:not(.orient-landscape) .nav-txt { font-size: 16px; margin-top: 1px; }
+      body:not(.orient-landscape) .clock-card { height: 200px; padding: 12px 20px 10px; }
+      body:not(.orient-landscape) .digit-number { font-size: 100px; }
+      body:not(.orient-landscape) .bottom-row { height: 150px; }
+      body:not(.orient-landscape) .date-card, .quote-card { height: 150px; padding: 10px 14px; }
+      body:not(.orient-landscape) .date-day { font-size: 56px; }
+      body:not(.orient-landscape) .date-weekday { font-size: 20px; }
+      body:not(.orient-landscape) .date-lunar { font-size: 16px; }
+      body:not(.orient-landscape) .quote-label { height: 26px; line-height: 26px; font-size: 14px; margin-bottom: 4px; }
+      body:not(.orient-landscape) .quote-body { font-size: 18px; }
+      body:not(.orient-landscape) .quote-author { font-size: 13px; margin-top: 2px; }
+      body:not(.orient-landscape) .weather-strip { padding: 6px 16px 6px; margin-bottom: 4px; }
+      body:not(.orient-landscape) .weather-main { font-size: 22px; }
+      body:not(.orient-landscape) .weather-sub { font-size: 16px; }
+      body:not(.orient-landscape) .weather-sub-row { margin-top: 4px; }
+      body:not(.orient-landscape) .weather-refresh-btn, .weather-settings-btn { font-size: 15px; padding: 3px 10px; }
+      body:not(.orient-landscape) .orient-btn { font-size: 14px; padding: 1px 6px; }
+      body:not(.orient-landscape) .weread-strip { height: 42px; }
     }
 
     /* ===== 横屏宽屏(宽>800px):宽度铺满视口 ===== */
     @media (min-width: 800px) {
-      body { width: 100%; margin: 0; }
-      #page-wrapper { width: 100%; }
-      .page { width: 100%; }
-      .content { width: 100%; }
-      .clock-card { width: auto; }
-      .clock-digits { width: 100%; }
-      .bottom-row { width: 100%; }
-      .date-card, .quote-card { width: 48%; }
-      .weather-strip { width: auto; }
-      .weread-strip { width: auto; }
+      body:not(.orient-landscape) body { width: 100%; margin: 0; }
+      body:not(.orient-landscape) #page-wrapper { width: 100%; }
+      body:not(.orient-landscape) .page { width: 100%; }
+      body:not(.orient-landscape) .content { width: 100%; }
+      body:not(.orient-landscape) .clock-card { width: auto; }
+      body:not(.orient-landscape) .clock-digits { width: 100%; }
+      body:not(.orient-landscape) .bottom-row { width: 100%; }
+      body:not(.orient-landscape) .date-card, .quote-card { width: 48%; }
+      body:not(.orient-landscape) .weather-strip { width: auto; }
+      body:not(.orient-landscape) .weread-strip { width: auto; }
     }
 
     /* 手动横屏模式(无陀螺仪设备):宽度铺满 */
@@ -894,7 +888,6 @@
 <body>
 
   <div id="rotate-wrap">
-  <div id="fit-wrap">
 
   <div id="main">
     <!-- 时钟卡片 -->
@@ -1024,13 +1017,8 @@
 
 
 
-  </div><!-- /#fit-wrap -->
 
-
-
-  </div><!-- /#rotate-wrap -->
-
-<!-- ===== 底部导航栏 ===== -->
+  <!-- ===== 底部导航栏 ===== -->
   <div id="bottom-nav">
     <div class="nav-item" onclick="switchPage('home')" id="nav-home">
       <span class="nav-ico"><svg viewBox="0 0 48 48" width="56" height="56"><path d="M24 6 L42 22 L42 42 L30 42 L30 28 L18 28 L18 42 L6 42 L6 22 Z" fill="#000"/></svg></span>
@@ -1053,6 +1041,10 @@
       <span class="nav-txt">设置</span>
     </div>
   </div><!-- /#bottom-nav -->
+
+</div><!-- /#rotate-wrap -->
+
+
 
 
   <!-- 设置面板 -->
@@ -1383,6 +1375,23 @@
     var q = getQuoteOfDay();
     document.getElementById('quote-body').textContent = q.text;
     document.getElementById('quote-author').textContent = '- ' + q.author;
+    fitQuote();
+  }
+
+  /* 每日一句自适应字号(长文本自动缩小,防止溢出) */
+  function fitQuote() {
+    var el = document.getElementById('quote-body');
+    var wrap = el.parentNode;
+    if (!el || !wrap) return;
+    var maxH = wrap.clientHeight;
+    if (maxH <= 0) return;
+    var size = 32;
+    el.style.fontSize = size + 'px';
+    /* 逐级降字号直到放下 */
+    while (size > 14 && el.scrollHeight > maxH) {
+      size -= 2;
+      el.style.fontSize = size + 'px';
+    }
   }
 
   /* ---------- 设置面板 ---------- */
@@ -1445,89 +1454,43 @@
   /* ---------- 一屏适配:动态缩放 ---------- */
   function fitScreen() {
     var rotateWrap = document.getElementById('rotate-wrap');
-    var fitWrap = document.getElementById('fit-wrap');
-    var nav = document.getElementById('bottom-nav');
-    if (!rotateWrap || !fitWrap) return;
+    if (!rotateWrap) return;
 
     var isLand = document.body.className.indexOf('orient-landscape') >= 0;
     var vw = window.innerWidth || document.documentElement.clientWidth;
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var gap = 8; /* 安全边距 */
 
-    if (isLand) {
-      /* ===== 横屏：内容旋转 90°，导航 fixed 贴屏底 ===== */
-      var navH = 0;
-      if (nav) navH = nav.offsetHeight || 0;
+    /* 固定设计尺寸(竖屏) */
+    var naturalW = 758;
+    var naturalH = 881;
 
-      /* 测量内容自然尺寸（不含导航） */
-      fitWrap.style.webkitTransform = 'none';
-      fitWrap.style.transform = 'none';
-      var naturalW = fitWrap.offsetWidth;   /* 内容宽（竖屏设计宽） */
-      var naturalH = fitWrap.offsetHeight;  /* 内容自然高 */
-
-      /* 旋转层布局：宽=视口高，高=内容自然高 */
-      rotateWrap.style.width = vh + 'px';
-      rotateWrap.style.height = naturalH + 'px';
-      rotateWrap.style.position = 'absolute';
-      rotateWrap.style.left = '0px';
-      rotateWrap.style.top = '0px';
-
-      /* 内容可用区：横屏视口高 - 导航高 */
-      var availW = vw - gap * 2;         /* 旋转后可视宽（横向） */
-      var availH = vh - navH - gap * 2;  /* 旋转后可视高（纵向，扣导航） */
-
-      /* 旋转 90° 后可视：宽=内容高·s，高=视口高·s */
-      var scale = Math.min(availW / naturalH, availH / vh, 1);
-      scale = Math.max(scale, 0.4);
-
-      /* origin(0,0) rotate(90deg) scale(s)：可视 x[-s·H,0] y[0,s·W]
-         居中：left = s·H + (vw - s·H)/2；top = (vh - s·W)/2 */
-      var sH = naturalH * scale;   /* 旋转后可视宽 */
-      var sW = vh * scale;         /* 旋转后可视高 */
-      rotateWrap.style.left = Math.round((vw + sH) / 2) + 'px';
-      rotateWrap.style.top = Math.round((vh - sW) / 2) + 'px';
-
-      /* 复合变换：先 scale 再 rotate（从内到外），origin 左上角 */
-      rotateWrap.style.webkitTransformOrigin = '0 0';
-      rotateWrap.style.transformOrigin = '0 0';
-      rotateWrap.style.webkitTransform = 'rotate(90deg) scale(' + scale + ')';
-      rotateWrap.style.transform = 'rotate(90deg) scale(' + scale + ')';      
-    } else {
-      /* ===== 竖屏：仅缩放内容，导航 fixed 贴底 ===== */
-      rotateWrap.style.width = vw + 'px';
-      rotateWrap.style.height = vh + 'px';
-      rotateWrap.style.display = '';
-      rotateWrap.style.webkitTransform = '';
-      rotateWrap.style.transform = '';
-
-      var navH = 0;
-      if (nav) navH = nav.offsetHeight || 0;
-
-      fitWrap.style.webkitTransform = 'none';
-      fitWrap.style.transform = 'none';
-      var naturalW = fitWrap.offsetWidth;
-      var naturalH = fitWrap.offsetHeight;
-
-      var scale = Math.min((vw - gap * 2) / naturalW, (vh - navH - gap * 2) / naturalH, 1);
-      scale = Math.max(scale, 0.4);
-
-      fitWrap.style.webkitTransformOrigin = 'top center';
-      fitWrap.style.transformOrigin = 'top center';
-      fitWrap.style.webkitTransform = 'scale(' + scale + ')';
-      fitWrap.style.transform = 'scale(' + scale + ')';
-    }
-
-    /* 竖屏：旋转层回 relative，body flex 居中 */
     if (!isLand) {
+      /* ===== 竖屏:相对定位回文档流,等比缩放到视口内 ===== */
       rotateWrap.style.position = 'relative';
       rotateWrap.style.left = 'auto';
       rotateWrap.style.top = 'auto';
-      rotateWrap.style.width = vw + 'px';
-      rotateWrap.style.height = vh + 'px';
+      var scale = Math.min((vw - gap * 2) / naturalW, (vh - gap * 2) / naturalH, 1);
+      scale = Math.max(scale, 0.4);
       rotateWrap.style.webkitTransformOrigin = 'center center';
       rotateWrap.style.transformOrigin = 'center center';
-      rotateWrap.style.webkitTransform = '';
-      rotateWrap.style.transform = '';
+      rotateWrap.style.webkitTransform = 'scale(' + scale + ')';
+      rotateWrap.style.transform = 'scale(' + scale + ')';
+    } else {
+      /* ===== 横屏:脱离文档流 absolute 定位,整体旋转 90° + 缩放 ===== */
+      /* 旋转后视觉宽 = naturalH·s,视觉高 = naturalW·s */
+      var s = Math.min((vw - gap * 2) / naturalH, (vh - gap * 2) / naturalW, 1);
+      s = Math.max(s, 0.4);
+      var visW = naturalH * s;
+      var visH = naturalW * s;
+      /* origin(0,0) rotate(90deg):点(x,y)->(-y,x),视觉盒 x∈[left-visW,left] y∈[top,top+visH] */
+      rotateWrap.style.position = 'absolute';
+      rotateWrap.style.left = Math.round((vw + visW) / 2) + 'px';
+      rotateWrap.style.top = Math.round((vh - visH) / 2) + 'px';
+      rotateWrap.style.webkitTransformOrigin = '0 0';
+      rotateWrap.style.transformOrigin = '0 0';
+      rotateWrap.style.webkitTransform = 'rotate(90deg) scale(' + s + ')';
+      rotateWrap.style.transform = 'rotate(90deg) scale(' + s + ')';
     }
   }
 
@@ -1583,10 +1546,12 @@
     /* 一屏适配 */
     fitScreen();
     if (window.addEventListener) {
-      window.addEventListener('resize', function () { fitScreen(); });
+      window.addEventListener('resize', function () { fitScreen(); if (typeof fitQuote === 'function') fitQuote(); });
     } else {
-      window.onresize = function () { fitScreen(); };
+      window.onresize = function () { fitScreen(); if (typeof fitQuote === 'function') fitQuote(); };
     }
+    /* 缩放后再校准每日一句字号 */
+    if (typeof fitQuote === 'function') setTimeout(fitQuote, 50);
   }
 
   /* 页面加载后启动 */
