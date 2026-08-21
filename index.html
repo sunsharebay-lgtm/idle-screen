@@ -26,9 +26,9 @@
     html { height: 100%; overflow: hidden; }
 
     body {
-      width: 758px;
+      width: 100%;
       height: 100%;
-      margin: 0 auto;   /* 横屏时水平居中 */
+      margin: 0;
       background: #fff;
       font-family: Arial, Helvetica, sans-serif;
       overflow: hidden;
@@ -39,6 +39,31 @@
       -webkit-flex-direction: column;
       -webkit-flex-direction: flex;
       flex-direction: column;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    /* ===== 旋转层（横屏时旋转 90°） ===== */
+    #rotate-wrap {
+      position: relative;
+      -webkit-transform-origin: center center;
+      transform-origin: center center;
+    }
+
+    /* ===== 缩放层（一屏适配） ===== */
+    #fit-wrap {
+      -webkit-transform-origin: center center;
+      transform-origin: center center;
+    }
+
+    /* 横屏模式：整体旋转 90°，文字跟随旋转 */
+    body.orient-landscape #rotate-wrap {
+      -webkit-transform: rotate(90deg);
+      transform: rotate(90deg);
     }
 
     /* ===== 主容器 ===== */
@@ -47,7 +72,7 @@
       -webkit-flex: 1;
       flex: 1;
       min-height: 0;
-      padding: 8px 8px 140px;
+      padding: 8px 8px 12px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -445,7 +470,7 @@
       text-align: center;
     }
     .page {
-      padding-bottom: 160px;
+      padding-bottom: 8px;
     }
     .page-title {
       font-size: 32px;
@@ -628,10 +653,6 @@
 
     /* 底部导航栏 */
     #bottom-nav {
-      position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: 12px;
       display: table;
       width: 100%;
       table-layout: fixed;
@@ -640,8 +661,10 @@
       border: 2px solid #000;
       border-bottom: 4px solid #000;
       padding: 14px 8px 16px;
-      z-index: 100;
       box-sizing: border-box;
+      margin-top: 8px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
     }
     .nav-item {
       display: table-cell;
@@ -827,7 +850,7 @@
 
     /* 手动横屏模式（无陀螺仪设备）：宽度铺满 */
     body.orient-landscape {
-      width: 100%;
+      /* 横屏旋转由 #rotate-wrap 的 transform 实现，尺寸由 fitScreen 计算 */
     }
 
 
@@ -859,6 +882,9 @@
   </style>
 </head>
 <body>
+
+  <div id="rotate-wrap">
+  <div id="fit-wrap">
 
   <div id="main">
     <!-- 时钟卡片 -->
@@ -985,8 +1011,7 @@
       <div class="set-about">墨屏小站 v0.3 · 让闲置屏幕发光</div>
     </div>
   </div>
-
-  <!-- ===== 底部导航栏 ===== -->
+<!-- ===== 底部导航栏 ===== -->
   <div id="bottom-nav">
     <div class="nav-item" onclick="switchPage('home')" id="nav-home">
       <span class="nav-ico"><svg viewBox="0 0 48 48" width="56" height="56"><path d="M24 6 L42 22 L42 42 L30 42 L30 28 L18 28 L18 42 L6 42 L6 22 Z" fill="#000"/></svg></span>
@@ -1008,7 +1033,12 @@
       <span class="nav-ico"><svg viewBox="0 0 48 48" width="56" height="56"><path d="M24 14 A10 10 0 1 0 24 34 A10 10 0 1 0 24 14 Z" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="24" cy="24" r="4.5" fill="#000"/><path d="M24 2 L26 8 L22 8 Z M24 46 L26 40 L22 40 Z M2 24 L8 22 L8 26 Z M46 24 L40 22 L40 26 Z M9 9 L13 13 L11 15 Z M39 39 L35 35 L37 33 Z M39 9 L35 13 L37 15 Z M9 39 L13 35 L11 33 Z" fill="#000"/></svg></span>
       <span class="nav-txt">设置</span>
     </div>
-  </div>
+  </div><!-- /#bottom-nav -->
+
+  
+
+  </div><!-- /#fit-wrap -->
+  </div><!-- /#rotate-wrap -->
 
   <!-- 设置面板 -->
   <div id="settings-panel">
@@ -1211,6 +1241,7 @@
           elMain.className = 'weather-main';
           elSub.textContent = '湿度 ' + humid + '% · 风速 ' + windKmph + 'km/h';
           einkRefresh(null);
+          if (typeof fitScreen === 'function') fitScreen();
           return;
         } catch (e) { /* JSON 解析失败，走文本接口 */ }
       }
@@ -1222,10 +1253,12 @@
           elMain.className = 'weather-main';
           elSub.textContent = '';
           einkRefresh(null);
+          if (typeof fitScreen === 'function') fitScreen();
         } else {
           elMain.textContent = city + ' · 天气获取失败';
           elMain.className = 'weather-main';
           elSub.textContent = '请检查网络或设置城市';
+          if (typeof fitScreen === 'function') fitScreen();
         }
       }, 8000);
     }, 8000);
@@ -1391,7 +1424,52 @@
       document.body.className += ' orient-landscape';
       setCookie(ORIENT_COOKIE, 'landscape');
     }
+    if (typeof fitScreen === 'function') fitScreen();
     einkRefresh(null);
+  }
+
+  /* ---------- 一屏适配：动态缩放 ---------- */
+  function fitScreen() {
+    var rotateWrap = document.getElementById('rotate-wrap');
+    var fitWrap = document.getElementById('fit-wrap');
+    if (!rotateWrap || !fitWrap) return;
+
+    var isLand = document.body.className.indexOf('orient-landscape') >= 0;
+    var vw = window.innerWidth || document.documentElement.clientWidth;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+
+    /* 横屏：旋转层尺寸交换，旋转 90° 后宽=视口高、高=视口宽 */
+    if (isLand) {
+      rotateWrap.style.width = vh + 'px';
+      rotateWrap.style.height = vw + 'px';
+    } else {
+      rotateWrap.style.width = vw + 'px';
+      rotateWrap.style.height = vh + 'px';
+    }
+
+    /* 测量内容自然高度（临时恢复 transform 后测） */
+    fitWrap.style.webkitTransform = 'none';
+    fitWrap.style.transform = 'none';
+    var naturalW = fitWrap.offsetWidth;
+    var naturalH = fitWrap.offsetHeight;
+
+    /* 目标区域：旋转后居中在视口 */
+    var scale;
+    if (isLand) {
+      /* 旋转 90° 后：可视宽=自然高，可视高=自然宽 */
+      scale = Math.min((vw - 6) / naturalH, (vh - 6) / naturalW, 1);
+    } else {
+      scale = Math.min((vw - 6) / naturalW, (vh - 6) / naturalH, 1);
+    }
+    scale = Math.max(scale, 0.5); /* 最小 50%，避免过小 */
+
+    fitWrap.style.webkitTransform = 'scale(' + scale + ')';
+    fitWrap.style.transform = 'scale(' + scale + ')';
+
+    /* 旋转层：尺寸交换（横屏），居中由 body flex 处理 */
+    rotateWrap.style.position = 'relative';
+    rotateWrap.style.left = 'auto';
+    rotateWrap.style.top = 'auto';
   }
 
   function initOrient() {
@@ -1442,6 +1520,14 @@
     /* 导航页初始化 */
     renderList();
     syncSetCity();
+
+    /* 一屏适配 */
+    fitScreen();
+    if (window.addEventListener) {
+      window.addEventListener('resize', function () { fitScreen(); });
+    } else {
+      window.onresize = function () { fitScreen(); };
+    }
   }
 
   /* 页面加载后启动 */
@@ -1470,6 +1556,7 @@
       }
     }
     if (typeof einkRefresh === 'function') einkRefresh(null);
+    if (typeof fitScreen === 'function') fitScreen();
   }
 
   /* ---------- 番茄钟 ---------- */
