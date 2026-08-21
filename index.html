@@ -7,12 +7,12 @@
   <title>墨屏小站 · 闲置屏幕</title>
   <style>
     /* ================================================================
-     * 墨屏小站 v0.2（像素级参考 Kindle Noodle）
-     * 兼容目标：Kindle Paperwhite 3 实验浏览器（2015 年 WebKit）
-     * 约束：ES5、Flexbox（老 WebKit 支持良好）、固定 758px 宽
+     * 墨屏小站 v0.2(像素级参考 Kindle Noodle)
+     * 兼容目标:Kindle Paperwhite 3 实验浏览器(2015 年 WebKit)
+     * 约束:ES5、Flexbox(老 WebKit 支持良好)、固定 758px 宽
      * ================================================================ */
 
-    /* 基础重置（老 WebKit 兼容） */
+    /* 基础重置(老 WebKit 兼容) */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -47,24 +47,25 @@
       justify-content: center;
     }
 
-    /* ===== 旋转层（横屏时旋转 90°） ===== */
+    /* ===== 旋转层(横屏时旋转 90°) ===== */
     #rotate-wrap {
       position: relative;
       -webkit-transform-origin: center center;
       transform-origin: center center;
+      -webkit-align-items: center;
+      -webkit-justify-content: center;
     }
 
-    /* ===== 缩放层（一屏适配） ===== */
+    /* ===== 缩放层(一屏适配) ===== */
     #fit-wrap {
       -webkit-transform-origin: center center;
       transform-origin: center center;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
     }
 
-    /* 横屏模式：整体旋转 90°，文字跟随旋转 */
-    body.orient-landscape #rotate-wrap {
-      -webkit-transform: rotate(90deg);
-      transform: rotate(90deg);
-    }
+    /* 横屏模式:整体旋转 90°,文字跟随旋转 */
+    /* 横屏：fit-wrap 铺满旋转层宽 */
 
     /* ===== 主容器 ===== */
     #main {
@@ -72,7 +73,7 @@
       -webkit-flex: 1;
       flex: 1;
       min-height: 0;
-      padding: 8px 8px 12px;
+      padding: 8px 8px 8px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -81,7 +82,7 @@
       flex-direction: column;
     }
 
-    /* ===== 时钟卡片（顶部弹性区） ===== */
+    /* ===== 时钟卡片(顶部弹性区) ===== */
     .clock-card {
       background: #fff;
       border-radius: 60px;
@@ -155,7 +156,7 @@
       z-index: 1;
     }
 
-    /* 数字中间分割线（模拟数码管效果） */
+    /* 数字中间分割线(模拟数码管效果) */
     .digit-line {
       position: absolute;
       top: 50%;
@@ -202,7 +203,7 @@
       align-items: center;
     }
 
-    /* ===== 天气横条（块级两行，兼容老 WebKit） ===== */
+    /* ===== 天气横条(块级两行,兼容老 WebKit) ===== */
     .weather-strip {
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
@@ -215,7 +216,7 @@
       display: block;
     }
 
-    /* 第一行：城市 + 天气 + 温度（全宽，永不被截） */
+    /* 第一行:城市 + 天气 + 温度(全宽,永不被截) */
     .weather-main {
       display: block;
       font-size: 36px;
@@ -228,7 +229,7 @@
       width: 100%;
     }
 
-    /* 第二行：湿度风速 + 右侧按钮 */
+    /* 第二行:湿度风速 + 右侧按钮 */
     .weather-sub-row {
       display: table;
       width: 100%;
@@ -263,7 +264,7 @@
       font-family: Arial, Helvetica, sans-serif;
     }
 
-    /* 设置按钮（城市输入） */
+    /* 设置按钮(城市输入) */
     .weather-settings-btn {
       background: none;
       border: 2px solid #000;
@@ -279,7 +280,8 @@
 
     /* ===== 底部双卡片行 ===== */
     .bottom-row {
-      height: 220px;
+      height: auto;
+      min-height: 220px;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
       margin-bottom: 8px;
@@ -291,7 +293,7 @@
       clear: both;
     }
 
-    /* 日期卡片 & 语录卡片（各半宽） */
+    /* 日期卡片 & 语录卡片(各半宽) */
     .date-card,
     .quote-card {
       float: left;
@@ -423,7 +425,7 @@
       margin-top: 8px;
     }
 
-    /* ===== 微信读书入口（底部小条） ===== */
+    /* ===== 微信读书入口(底部小条) ===== */
     .weread-strip {
       height: 52px;
       -webkit-flex-shrink: 0;
@@ -653,6 +655,10 @@
 
     /* 底部导航栏 */
     #bottom-nav {
+      position: fixed;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
       display: table;
       width: 100%;
       table-layout: fixed;
@@ -662,9 +668,14 @@
       border-bottom: 4px solid #000;
       padding: 14px 8px 16px;
       box-sizing: border-box;
-      margin-top: 8px;
-      -webkit-flex-shrink: 0;
-      flex-shrink: 0;
+      z-index: 100;
+    }
+    /* 横屏：导航保持 fixed 贴屏底（物理底部），不随内容旋转 */
+    body.orient-landscape #bottom-nav {
+      top: auto;
+    }
+    body.orient-landscape #fit-wrap {
+      width: 100%;
     }
     .nav-item {
       display: table-cell;
@@ -748,7 +759,7 @@
       margin-left: 8px;
     }
 
-    /* ===== 极简模式（黑底白字时钟） ===== */
+    /* ===== 极简模式(黑底白字时钟) ===== */
     body.clock-simple .digit-card {
       background: #fff;
       border: 3px solid #000;
@@ -781,9 +792,9 @@
       color: #999 !important;
       font-size: 22px !important;
     }
-  
-    /* ===== 矮屏/横屏适配（Kindle 横屏 1024x615 等） ===== */
-    /* 横屏/矮屏（≤800px 高，Kindle 横屏 758 触发） */
+
+    /* ===== 矮屏/横屏适配(Kindle 横屏 1024x615 等) ===== */
+    /* 横屏/矮屏(≤800px 高,Kindle 横屏 758 触发) */
     @media (max-height: 800px) {
       #bottom-nav { padding: 8px 6px 10px; border-radius: 30px; }
       .nav-ico { width: 42px; height: 42px; }
@@ -810,7 +821,7 @@
       .weread-strip a { font-size: 18px; font-weight: 700; }
     }
 
-    /* 超矮屏（<650px 高，极窄设备） */
+    /* 超矮屏(<650px 高,极窄设备) */
     @media (max-height: 650px) {
       #bottom-nav { padding: 6px 4px 8px; border-radius: 24px; }
       .nav-ico { width: 32px; height: 32px; }
@@ -834,7 +845,7 @@
       .weread-strip { height: 42px; }
     }
 
-    /* ===== 横屏宽屏（宽>800px）：宽度铺满视口 ===== */
+    /* ===== 横屏宽屏(宽>800px):宽度铺满视口 ===== */
     @media (min-width: 800px) {
       body { width: 100%; margin: 0; }
       #page-wrapper { width: 100%; }
@@ -848,11 +859,10 @@
       .weread-strip { width: auto; }
     }
 
-    /* 手动横屏模式（无陀螺仪设备）：宽度铺满 */
+    /* 手动横屏模式(无陀螺仪设备):宽度铺满 */
     body.orient-landscape {
-      /* 横屏旋转由 #rotate-wrap 的 transform 实现，尺寸由 fitScreen 计算 */
+      /* 横屏旋转由 #rotate-wrap 的 transform 实现,尺寸由 fitScreen 计算 */
     }
-
 
     /* 横竖屏切换按钮 */
     .orient-btn {
@@ -949,7 +959,7 @@
 
   </div>
 
-  <!-- ===== 页面 2：微信读书 ===== -->
+  <!-- ===== 页面 2:微信读书 ===== -->
   <div id="page-weread" class="page" style="display:none">
     <div class="page-card page-weread-card">
       <div class="page-title">微信读书</div>
@@ -958,11 +968,11 @@
         <span class="weread-btn-text">打开微信读书</span>
         <span class="weread-btn-sub">weread.qq.com</span>
       </a>
-      <div class="weread-tip">提示：Kindle 老浏览器可直接访问，如加载缓慢请稍候</div>
+      <div class="weread-tip">提示:Kindle 老浏览器可直接访问,如加载缓慢请稍候</div>
     </div>
   </div>
 
-  <!-- ===== 页面 3：番茄钟 ===== -->
+  <!-- ===== 页面 3:番茄钟 ===== -->
   <div id="page-pomo" class="page" style="display:none">
     <div class="page-card page-pomo-card">
       <div class="page-title">番茄钟</div>
@@ -971,23 +981,23 @@
         <button class="pomo-btn" onclick="pomoStart()" id="pomo-start-btn">开始</button>
         <button class="pomo-btn" onclick="pomoReset()">重置</button>
       </div>
-      <div class="pomo-tip" id="pomo-tip">专注 25 分钟，休息 5 分钟</div>
+      <div class="pomo-tip" id="pomo-tip">专注 25 分钟,休息 5 分钟</div>
     </div>
   </div>
 
-  <!-- ===== 页面 4：阅读清单 ===== -->
+  <!-- ===== 页面 4:阅读清单 ===== -->
   <div id="page-list" class="page" style="display:none">
     <div class="page-card page-list-card">
       <div class="page-title">阅读清单</div>
       <div class="list-input-row">
-        <input type="text" id="list-input" placeholder="想读的书，回车添加">
+        <input type="text" id="list-input" placeholder="想读的书,回车添加">
         <button class="list-add-btn" onclick="listAdd()">添加</button>
       </div>
       <div class="list-items" id="list-items"></div>
     </div>
   </div>
 
-  <!-- ===== 页面 5：设置 ===== -->
+  <!-- ===== 页面 5:设置 ===== -->
   <div id="page-settings" class="page" style="display:none">
     <div class="page-card page-settings-card">
       <div class="page-title">设置</div>
@@ -1011,6 +1021,15 @@
       <div class="set-about">墨屏小站 v0.3 · 让闲置屏幕发光</div>
     </div>
   </div>
+
+
+
+  </div><!-- /#fit-wrap -->
+
+
+
+  </div><!-- /#rotate-wrap -->
+
 <!-- ===== 底部导航栏 ===== -->
   <div id="bottom-nav">
     <div class="nav-item" onclick="switchPage('home')" id="nav-home">
@@ -1035,14 +1054,10 @@
     </div>
   </div><!-- /#bottom-nav -->
 
-  
-
-  </div><!-- /#fit-wrap -->
-  </div><!-- /#rotate-wrap -->
 
   <!-- 设置面板 -->
   <div id="settings-panel">
-    <p>城市（如：上海 / Beijing / London）</p>
+    <p>城市(如:上海 / Beijing / London)</p>
     <input type="text" id="city-input" placeholder="输入城市名后保存">
     <button onclick="saveCity()">保存</button>
     <button class="close-btn" onclick="closeSettings()">取消</button>
@@ -1050,7 +1065,7 @@
 
 <script>
 /* ================================================================
- * 墨屏小站 v0.2 — ES5 兼容版
+ * 墨屏小站 v0.2 - ES5 兼容版
  * ================================================================ */
 
 /* ---------- 配置 ---------- */
@@ -1060,7 +1075,7 @@
   var CITY_DEFAULT = '上海';
   var QUOTE_SEED_COOKIE = 'mpxz_quote_seed';
   var CLOCK_STYLE_COOKIE = 'mpxz_clock_style';
-  var tzOffsetMs = 8 * 3600000; /* 时区偏移（毫秒），默认东八区，可被 ip-api 覆盖 */
+  var tzOffsetMs = 8 * 3600000; /* 时区偏移(毫秒),默认东八区,可被 ip-api 覆盖 */
   var currentCity = '';
 
   /* ---------- 工具函数 ---------- */
@@ -1085,12 +1100,12 @@
 
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
-  /* 获取本地时间（含时区偏移） */
+  /* 获取本地时间(含时区偏移) */
   function getLocalDate() {
     return new Date(Date.now() + tzOffsetMs);
   }
 
-  /* XHR 封装（ES5 兼容） */
+  /* XHR 封装(ES5 兼容) */
   function xhrGet(url, callback, timeout) {
     timeout = timeout || 8000;
     var xhr = new XMLHttpRequest();
@@ -1107,7 +1122,7 @@
     xhr.send();
   }
 
-  /* ---------- 墨水屏刷新（切换视图时去残影） ---------- */
+  /* ---------- 墨水屏刷新(切换视图时去残影) ---------- */
   function einkRefresh(callback) {
     var base = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:99999;pointer-events:none;';
     var black = document.createElement('div');
@@ -1146,7 +1161,7 @@
   var WEEKDAYS = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
   var MONTHS   = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
 
-  /* ---------- 农历查表（1900-2100，标准数据） ---------- */
+  /* ---------- 农历查表(1900-2100,标准数据) ---------- */
   var LUNAR_INFO = [
       0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
       0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
@@ -1224,13 +1239,13 @@
     var city = currentCity || getCookie(CITY_COOKIE) || CITY_DEFAULT;
     if (!currentCity && city) currentCity = city;
 
-    /* wttr.in j1 JSON 接口（字段稳定，适合老浏览器） */
+    /* wttr.in j1 JSON 接口(字段稳定,适合老浏览器) */
     xhrGet(WEATHER_API + encodeURIComponent(city) + '?format=j1&m', function(err, text) {
       if (!err && text) {
         try {
           var data = JSON.parse(text);
           var cur = data.current_condition[0];
-          /* 城市名优先用用户设置值（cookie/默认），wttr.in 的 nearest_area 中文解析不稳 */
+          /* 城市名优先用用户设置值(cookie/默认),wttr.in 的 nearest_area 中文解析不稳 */
           var cityName = city;
           var tempC = cur.temp_C;
           var humid = cur.humidity;
@@ -1243,9 +1258,9 @@
           einkRefresh(null);
           if (typeof fitScreen === 'function') fitScreen();
           return;
-        } catch (e) { /* JSON 解析失败，走文本接口 */ }
+        } catch (e) { /* JSON 解析失败,走文本接口 */ }
       }
-      /* 回退：文本接口 */
+      /* 回退:文本接口 */
       xhrGet(WEATHER_API + encodeURIComponent(city) + '?format=%l+%c+%t+%h+%w&m', function(err2, text2) {
         if (!err2 && text2) {
           var clean = text2.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
@@ -1300,64 +1315,64 @@
 
   /* ---------- 语录 ---------- */
   var QUOTES = [
-    { text: '宝剑锋从磨砺出，梅花香自苦寒来。', author: '《警世贤文》' },
-    { text: '不积跬步，无以至千里；不积小流，无以成江海。', author: '荀子' },
-    { text: '流水不腐，户枢不蠹。', author: '《吕氏春秋》' },
-    { text: '人生若只如初见，何事秋风悲画扇。', author: '纳兰性德' },
-    { text: '山重水复疑无路，柳暗花明又一村。', author: '陆游' },
-    { text: '沉舟侧畔千帆过，病树前头万木春。', author: '刘禹锡' },
-    { text: '长风破浪会有时，直挂云帆济沧海。', author: '李白' },
-    { text: '纸上得来终觉浅，绝知此事要躬行。', author: '陆游' },
-    { text: '路漫漫其修远兮，吾将上下而求索。', author: '屈原' },
-    { text: '天行健，君子以自强不息。', author: '《周易》' },
-    { text: '地势坤，君子以厚德载物。', author: '《周易》' },
-    { text: '知之者不如好之者，好之者不如乐之者。', author: '孔子' },
-    { text: '学而不思则罔，思而不学则殆。', author: '孔子' },
-    { text: '有志者，事竟成。', author: '《后汉书》' },
-    { text: '业精于勤，荒于嬉；行成于思，毁于随。', author: '韩愈' },
-    { text: '合抱之木，生于毫末；九层之台，起于累土。', author: '老子' },
-    { text: '千里之堤，溃于蚁穴。', author: '《韩非子》' },
-    { text: '工欲善其事，必先利其器。', author: '孔子' },
-    { text: '桃李不言，下自成蹊。', author: '《史记》' },
-    { text: '博观而约取，厚积而薄发。', author: '苏轼' },
-    { text: '非淡泊无以明志，非宁静无以致远。', author: '诸葛亮' },
-    { text: '静以修身，俭以养德。', author: '诸葛亮' },
-    { text: '老骥伏枥，志在千里；烈士暮年，壮心不已。', author: '曹操' },
-    { text: '穷则独善其身，达则兼济天下。', author: '孟子' },
-    { text: '以铜为镜，可以正衣冠；以史为镜，可以知兴替。', author: '李世民' },
-    { text: '会当凌绝顶，一览众山小。', author: '杜甫' },
-    { text: '海内存知己，天涯若比邻。', author: '王勃' },
-    { text: '欲穷千里目，更上一层楼。', author: '王之涣' },
-    { text: '落霞与孤鹜齐飞，秋水共长天一色。', author: '王勃' },
-    { text: '大漠孤烟直，长河落日圆。', author: '王维' },
-    { text: '问渠那得清如许？为有源头活水来。', author: '朱熹' },
-    { text: '人生自古谁无死，留取丹心照汗青。', author: '文天祥' },
-    { text: '但愿人长久，千里共婵娟。', author: '苏轼' },
-    { text: '两情若是久长时，又岂在朝朝暮暮。', author: '秦观' },
-    { text: '采菊东篱下，悠然见南山。', author: '陶渊明' },
-    { text: '少壮不努力，老大徒伤悲。', author: '《长歌行》' },
-    { text: '及时当勉励，岁月不待人。', author: '陶渊明' },
-    { text: '盛年不重来，一日难再晨。', author: '陶渊明' },
-    { text: '莫等闲，白了少年头，空悲切。', author: '岳飞' },
-    { text: '壮志饥餐胡虏肉，笑谈渴饮匈奴血。', author: '岳飞' },
-    { text: '三十功名尘与土，八千里路云和月。', author: '岳飞' },
-    { text: '先天下之忧而忧，后天下之乐而乐。', author: '范仲淹' },
-    { text: '人生得意须尽欢，莫使金樽空对月。', author: '李白' },
-    { text: '天生我材必有用，千金散尽还复来。', author: '李白' },
-    { text: '仰天大笑出门去，我辈岂是蓬蒿人。', author: '李白' },
-    { text: '抽刀断水水更流，举杯消愁愁更愁。', author: '李白' },
-    { text: '今人不见古时月，今月曾经照古人。', author: '张若虚' },
-    { text: '春江潮水连海平，海上明月共潮生。', author: '张若虚' },
-    { text: '随风潜入夜，润物细无声。', author: '杜甫' },
-    { text: '读书破万卷，下笔如有神。', author: '杜甫' },
-    { text: '无边落木萧萧下，不尽长江滚滚来。', author: '杜甫' }
+    { text: '宝剑锋从磨砺出,梅花香自苦寒来。', author: '《警世贤文》' },
+    { text: '不积跬步,无以至千里;不积小流,无以成江海。', author: '荀子' },
+    { text: '流水不腐,户枢不蠹。', author: '《吕氏春秋》' },
+    { text: '人生若只如初见,何事秋风悲画扇。', author: '纳兰性德' },
+    { text: '山重水复疑无路,柳暗花明又一村。', author: '陆游' },
+    { text: '沉舟侧畔千帆过,病树前头万木春。', author: '刘禹锡' },
+    { text: '长风破浪会有时,直挂云帆济沧海。', author: '李白' },
+    { text: '纸上得来终觉浅,绝知此事要躬行。', author: '陆游' },
+    { text: '路漫漫其修远兮,吾将上下而求索。', author: '屈原' },
+    { text: '天行健,君子以自强不息。', author: '《周易》' },
+    { text: '地势坤,君子以厚德载物。', author: '《周易》' },
+    { text: '知之者不如好之者,好之者不如乐之者。', author: '孔子' },
+    { text: '学而不思则罔,思而不学则殆。', author: '孔子' },
+    { text: '有志者,事竟成。', author: '《后汉书》' },
+    { text: '业精于勤,荒于嬉;行成于思,毁于随。', author: '韩愈' },
+    { text: '合抱之木,生于毫末;九层之台,起于累土。', author: '老子' },
+    { text: '千里之堤,溃于蚁穴。', author: '《韩非子》' },
+    { text: '工欲善其事,必先利其器。', author: '孔子' },
+    { text: '桃李不言,下自成蹊。', author: '《史记》' },
+    { text: '博观而约取,厚积而薄发。', author: '苏轼' },
+    { text: '非淡泊无以明志,非宁静无以致远。', author: '诸葛亮' },
+    { text: '静以修身,俭以养德。', author: '诸葛亮' },
+    { text: '老骥伏枥,志在千里;烈士暮年,壮心不已。', author: '曹操' },
+    { text: '穷则独善其身,达则兼济天下。', author: '孟子' },
+    { text: '以铜为镜,可以正衣冠;以史为镜,可以知兴替。', author: '李世民' },
+    { text: '会当凌绝顶,一览众山小。', author: '杜甫' },
+    { text: '海内存知己,天涯若比邻。', author: '王勃' },
+    { text: '欲穷千里目,更上一层楼。', author: '王之涣' },
+    { text: '落霞与孤鹜齐飞,秋水共长天一色。', author: '王勃' },
+    { text: '大漠孤烟直,长河落日圆。', author: '王维' },
+    { text: '问渠那得清如许?为有源头活水来。', author: '朱熹' },
+    { text: '人生自古谁无死,留取丹心照汗青。', author: '文天祥' },
+    { text: '但愿人长久,千里共婵娟。', author: '苏轼' },
+    { text: '两情若是久长时,又岂在朝朝暮暮。', author: '秦观' },
+    { text: '采菊东篱下,悠然见南山。', author: '陶渊明' },
+    { text: '少壮不努力,老大徒伤悲。', author: '《长歌行》' },
+    { text: '及时当勉励,岁月不待人。', author: '陶渊明' },
+    { text: '盛年不重来,一日难再晨。', author: '陶渊明' },
+    { text: '莫等闲,白了少年头,空悲切。', author: '岳飞' },
+    { text: '壮志饥餐胡虏肉,笑谈渴饮匈奴血。', author: '岳飞' },
+    { text: '三十功名尘与土,八千里路云和月。', author: '岳飞' },
+    { text: '先天下之忧而忧,后天下之乐而乐。', author: '范仲淹' },
+    { text: '人生得意须尽欢,莫使金樽空对月。', author: '李白' },
+    { text: '天生我材必有用,千金散尽还复来。', author: '李白' },
+    { text: '仰天大笑出门去,我辈岂是蓬蒿人。', author: '李白' },
+    { text: '抽刀断水水更流,举杯消愁愁更愁。', author: '李白' },
+    { text: '今人不见古时月,今月曾经照古人。', author: '张若虚' },
+    { text: '春江潮水连海平,海上明月共潮生。', author: '张若虚' },
+    { text: '随风潜入夜,润物细无声。', author: '杜甫' },
+    { text: '读书破万卷,下笔如有神。', author: '杜甫' },
+    { text: '无边落木萧萧下,不尽长江滚滚来。', author: '杜甫' }
   ];
 
   function getQuoteOfDay() {
     var seed = getCookie(QUOTE_SEED_COOKIE);
     if (!seed) { seed = Math.floor(Math.random() * QUOTES.length); setCookie(QUOTE_SEED_COOKIE, String(seed)); }
     var idx = parseInt(seed, 10) || 0;
-    /* 按日期轮换（同一天同一句） */
+    /* 按日期轮换(同一天同一句) */
     var today = new Date();
     var dateSeed = Math.floor(today.getTime() / 86400000);
     idx = (dateSeed + parseInt(seed, 10)) % QUOTES.length;
@@ -1367,7 +1382,7 @@
   function updateQuote() {
     var q = getQuoteOfDay();
     document.getElementById('quote-body').textContent = q.text;
-    document.getElementById('quote-author').textContent = '— ' + q.author;
+    document.getElementById('quote-author').textContent = '- ' + q.author;
   }
 
   /* ---------- 设置面板 ---------- */
@@ -1413,7 +1428,6 @@
     }
   }
 
-
   /* ---------- 横竖屏切换 ---------- */
   function toggleOrient() {
     var isLand = document.body.className.indexOf('orient-landscape') >= 0;
@@ -1428,48 +1442,93 @@
     einkRefresh(null);
   }
 
-  /* ---------- 一屏适配：动态缩放 ---------- */
+  /* ---------- 一屏适配:动态缩放 ---------- */
   function fitScreen() {
     var rotateWrap = document.getElementById('rotate-wrap');
     var fitWrap = document.getElementById('fit-wrap');
+    var nav = document.getElementById('bottom-nav');
     if (!rotateWrap || !fitWrap) return;
 
     var isLand = document.body.className.indexOf('orient-landscape') >= 0;
     var vw = window.innerWidth || document.documentElement.clientWidth;
     var vh = window.innerHeight || document.documentElement.clientHeight;
+    var gap = 8; /* 安全边距 */
 
-    /* 横屏：旋转层尺寸交换，旋转 90° 后宽=视口高、高=视口宽 */
     if (isLand) {
+      /* ===== 横屏：内容旋转 90°，导航 fixed 贴屏底 ===== */
+      var navH = 0;
+      if (nav) navH = nav.offsetHeight || 0;
+
+      /* 测量内容自然尺寸（不含导航） */
+      fitWrap.style.webkitTransform = 'none';
+      fitWrap.style.transform = 'none';
+      var naturalW = fitWrap.offsetWidth;   /* 内容宽（竖屏设计宽） */
+      var naturalH = fitWrap.offsetHeight;  /* 内容自然高 */
+
+      /* 旋转层布局：宽=视口高，高=内容自然高 */
       rotateWrap.style.width = vh + 'px';
-      rotateWrap.style.height = vw + 'px';
+      rotateWrap.style.height = naturalH + 'px';
+      rotateWrap.style.position = 'absolute';
+      rotateWrap.style.left = '0px';
+      rotateWrap.style.top = '0px';
+
+      /* 内容可用区：横屏视口高 - 导航高 */
+      var availW = vw - gap * 2;         /* 旋转后可视宽（横向） */
+      var availH = vh - navH - gap * 2;  /* 旋转后可视高（纵向，扣导航） */
+
+      /* 旋转 90° 后可视：宽=内容高·s，高=视口高·s */
+      var scale = Math.min(availW / naturalH, availH / vh, 1);
+      scale = Math.max(scale, 0.4);
+
+      /* origin(0,0) rotate(90deg) scale(s)：可视 x[-s·H,0] y[0,s·W]
+         居中：left = s·H + (vw - s·H)/2；top = (vh - s·W)/2 */
+      var sH = naturalH * scale;   /* 旋转后可视宽 */
+      var sW = vh * scale;         /* 旋转后可视高 */
+      rotateWrap.style.left = Math.round((vw + sH) / 2) + 'px';
+      rotateWrap.style.top = Math.round((vh - sW) / 2) + 'px';
+
+      /* 复合变换：先 scale 再 rotate（从内到外），origin 左上角 */
+      rotateWrap.style.webkitTransformOrigin = '0 0';
+      rotateWrap.style.transformOrigin = '0 0';
+      rotateWrap.style.webkitTransform = 'rotate(90deg) scale(' + scale + ')';
+      rotateWrap.style.transform = 'rotate(90deg) scale(' + scale + ')';      
     } else {
+      /* ===== 竖屏：仅缩放内容，导航 fixed 贴底 ===== */
       rotateWrap.style.width = vw + 'px';
       rotateWrap.style.height = vh + 'px';
+      rotateWrap.style.display = '';
+      rotateWrap.style.webkitTransform = '';
+      rotateWrap.style.transform = '';
+
+      var navH = 0;
+      if (nav) navH = nav.offsetHeight || 0;
+
+      fitWrap.style.webkitTransform = 'none';
+      fitWrap.style.transform = 'none';
+      var naturalW = fitWrap.offsetWidth;
+      var naturalH = fitWrap.offsetHeight;
+
+      var scale = Math.min((vw - gap * 2) / naturalW, (vh - navH - gap * 2) / naturalH, 1);
+      scale = Math.max(scale, 0.4);
+
+      fitWrap.style.webkitTransformOrigin = 'top center';
+      fitWrap.style.transformOrigin = 'top center';
+      fitWrap.style.webkitTransform = 'scale(' + scale + ')';
+      fitWrap.style.transform = 'scale(' + scale + ')';
     }
 
-    /* 测量内容自然高度（临时恢复 transform 后测） */
-    fitWrap.style.webkitTransform = 'none';
-    fitWrap.style.transform = 'none';
-    var naturalW = fitWrap.offsetWidth;
-    var naturalH = fitWrap.offsetHeight;
-
-    /* 目标区域：旋转后居中在视口 */
-    var scale;
-    if (isLand) {
-      /* 旋转 90° 后：可视宽=自然高，可视高=自然宽 */
-      scale = Math.min((vw - 6) / naturalH, (vh - 6) / naturalW, 1);
-    } else {
-      scale = Math.min((vw - 6) / naturalW, (vh - 6) / naturalH, 1);
+    /* 竖屏：旋转层回 relative，body flex 居中 */
+    if (!isLand) {
+      rotateWrap.style.position = 'relative';
+      rotateWrap.style.left = 'auto';
+      rotateWrap.style.top = 'auto';
+      rotateWrap.style.width = vw + 'px';
+      rotateWrap.style.height = vh + 'px';
+      rotateWrap.style.webkitTransformOrigin = 'center center';
+      rotateWrap.style.transformOrigin = 'center center';
+      rotateWrap.style.webkitTransform = '';
+      rotateWrap.style.transform = '';
     }
-    scale = Math.max(scale, 0.5); /* 最小 50%，避免过小 */
-
-    fitWrap.style.webkitTransform = 'scale(' + scale + ')';
-    fitWrap.style.transform = 'scale(' + scale + ')';
-
-    /* 旋转层：尺寸交换（横屏），居中由 body flex 处理 */
-    rotateWrap.style.position = 'relative';
-    rotateWrap.style.left = 'auto';
-    rotateWrap.style.top = 'auto';
   }
 
   function initOrient() {
@@ -1601,7 +1660,7 @@
     pomoRunning = false;
     clearInterval(pomoTimer);
     document.getElementById('pomo-start-btn').textContent = '开始';
-    document.getElementById('pomo-tip').textContent = '专注完成！休息 5 分钟吧';
+    document.getElementById('pomo-tip').textContent = '专注完成!休息 5 分钟吧';
     renderPomo();
   }
 
@@ -1632,7 +1691,7 @@
     var box = document.getElementById('list-items');
     var arr = getList();
     if (!arr.length) {
-      box.innerHTML = '<div class="list-empty">清单是空的，添加一本想读的书吧</div>';
+      box.innerHTML = '<div class="list-empty">清单是空的,添加一本想读的书吧</div>';
       return;
     }
     var h = '';
