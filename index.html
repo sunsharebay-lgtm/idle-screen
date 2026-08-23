@@ -476,6 +476,11 @@
       -webkit-justify-content: flex-start;
       justify-content: flex-start;
     }
+    .page.page-active {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+    }
     .page-card {
       background: #fff;
       border-radius: 40px;
@@ -1571,10 +1576,14 @@
     var pages = ['home', 'weread', 'pomo', 'list', 'settings'];
     for (var i = 0; i < pages.length; i++) {
       var pg = document.getElementById('page-' + pages[i]);
-      if (pg) pg.style.display = (pages[i] === name) ? 'flex' : 'none';
+      if (pg) {
+        pg.style.display = '';
+        if (pages[i] === name) pg.className = 'page page-active';
+        else pg.className = 'page';
+      }
     }
     var main = document.getElementById('main');
-    if (main) main.style.display = (name === 'home') ? 'block' : 'none';
+    if (main) main.style.display = (name === 'home') ? '' : 'none';
     for (var j = 0; j < pages.length; j++) {
       var nav = document.getElementById('nav-' + pages[j]);
       if (nav) {
